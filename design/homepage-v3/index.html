@@ -12,7 +12,7 @@
 /* Before paint: theme, reduced motion, and whether the Overgrowth intro plays.
    PREVIEW: it plays on every load so one link shows everything; ?intro=0 skips it.
    Before launch, set ONCE=true to play it once per session and not again within 2 hours. */
-(function(){var R=document.documentElement;R.classList.add('js');var ONCE=false;
+(function(){var R=document.documentElement;R.classList.add('js');var ONCE=true;
 try{if(localStorage.getItem('fern.theme')==='dark')R.classList.add('dark')}catch(e){}
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)R.classList.add('rm');
 var show=true;try{var q=new URLSearchParams(location.search).get('intro');
