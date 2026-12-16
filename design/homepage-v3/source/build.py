@@ -16,7 +16,7 @@ ST=[('Discover','We align on the product goal, business constraints, users, and 
 ('Design','We shape the experience, define system behavior, and remove ambiguity before engineering effort scales.',[('Flow','We map user journeys, screens, and edge cases that affect delivery.'),('System','We align interface rules and component behavior before implementation.')]),
 ('Build','We implement the product with clear architecture, tight feedback loops, and production-focused engineering.',[('Delivery','We ship in small validated slices instead of hiding progress in long phases.'),('Quality','We keep performance, maintainability, and release safety in view from day one.')]),
 ('Refine','We optimize, stabilize, and iterate after launch so the product keeps improving as the business grows.',[('Learning','We use usage signals and stakeholder feedback to guide the next decisions.'),('Hardening','We improve reliability, polish rough edges, and remove friction after launch.')])]
-steps=''.join(f'<li class="st rv" style="--d:{i*110}"><span class="rule" aria-hidden="true"></span><canvas class="st-f" aria-hidden="true"></canvas><p class="st-k">Stage {i+1}</p><h3 class="st-n">{t}</h3><p class="st-d">{NW(d)}</p><dl class="st-dl">'+''.join(f'<div><dt>{a}</dt><dd>{NW(b)}</dd></div>' for a,b in pts)+'</dl></li>' for i,(t,d,pts) in enumerate(ST))
+steps=''.join(f'<li class="st rv" style="--d:{i*110}"><span class="rule" aria-hidden="true"></span><canvas class="st-f" aria-hidden="true"></canvas><p class="st-k">Stage {i+1}</p><h3 class="st-n">{t}</h3><p class="st-d">{NW(d)}</p><div class="st-dl">'+''.join(f'<details><summary><span>{a}</span><i aria-hidden="true"></i></summary><p>{NW(b)}</p></details>' for a,b in pts)+'</div></li>' for i,(t,d,pts) in enumerate(ST))
 INS=[('Article','Keep product interfaces responsive as usage grows','/insights/optimizing-your-react-application-for-the-inp'),
 ('Talk','Designing motion without slowing down product workflows','/insights/animating-the-ui-with-performance-in-mind'),
 ('Talk','Frontend architecture choices that stay maintainable','/insights/rethinking-ui-building-strategies-sfi-2024')]
@@ -32,3 +32,4 @@ for k,v in rep.items():
 assert '{{' not in s
 out=sys.argv[1] if len(sys.argv)>1 else str(HERE.parent/'index.html')
 open(out,'w').write(s); print(len(s)//1024,'KB')
+import runpy; runpy.run_path(str(HERE/'pages.py'))
