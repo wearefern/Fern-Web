@@ -352,6 +352,7 @@ html.dark .cc-logo img{filter:none}
   .ft-word{height:clamp(120px,36vw,200px);margin-top:8px}
   .ft-word canvas{cursor:default}
 }
+@media (pointer:coarse){html.js:not(.rm) .rv,html.js:not(.rm) [data-split] .swi,.sheet-links a,.cap-t.swap{filter:none!important}}
 canvas.flies{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
 /* small delights */
 .plate-box{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30' fill='none' stroke='%2330560c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 13h12v9.5a2.5 2.5 0 0 1-2.5 2.5h-7a2.5 2.5 0 0 1-2.5-2.5z' fill='white'/%3E%3Cpath d='M23 15.5c3.2 0 4.5-2 4.5-4.5'/%3E%3Cpath d='M13.5 13v-2.5a3.5 3.5 0 0 1 7 0V13'/%3E%3Cpath d='M11 15.5 4.5 10' /%3E%3Cpath d='M2.5 11.5l3.5-3.5' stroke-width='2'/%3E%3C/svg%3E") 3 11,pointer}
@@ -988,7 +989,7 @@ function wStep(){
   var m=W.mouse,moving=false,R2=RAD*RAD;
   for(var i=0;i<W.dots.length;i++){var d=W.dots[i];
     d.vx+=(d.ox-d.x)*.06;d.vy+=(d.oy-d.y)*.06;
-    if(m.active&&!W.calm){var dx2=d.x-m.x,dy2=d.y-m.y,d2=dx2*dx2+dy2*dy2;
+    if(m.active&&!(W.calm&&m.sweep)){var dx2=d.x-m.x,dy2=d.y-m.y,d2=dx2*dx2+dy2*dy2;
       if(d2<R2&&d2>.001){var dist=Math.sqrt(d2),f=Math.pow(1-dist/RAD,1.45),push=.38*f,nx=dx2/dist,ny=dy2/dist;d.vx+=nx*push+(-.22*ny)*f;d.vy+=ny*push+(.22*nx)*f}}
     d.vx*=.9;d.vy*=.9;
     var tx=d.x+d.vx,ty=d.y+d.vy,ex=tx-d.ox,ey=ty-d.oy,off=Math.sqrt(ex*ex+ey*ey);
@@ -1014,6 +1015,10 @@ var wLastMove=0;
 function wAt(e){var r=wc.getBoundingClientRect();W.mouse.x=e.clientX-r.left;W.mouse.y=e.clientY-r.top;W.mouse.active=true;W.mouse.sweep=false;wKick()}
 wc.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var now=performance.now();if(now-wLastMove<16)return;wLastMove=now;wAt(e)},{passive:true});
 wc.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')W.mouse.active=false},{passive:true});
+var wTouch=false;
+wc.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;wTouch=true;wAt(e)},{passive:true});
+wc.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'&&wTouch)wAt(e)},{passive:true});
+['pointerup','pointercancel','pointerleave'].forEach(function(n){wc.addEventListener(n,function(e){if(e.pointerType==='mouse')return;wTouch=false;W.mouse.active=false;wKick()},{passive:true})});
 
 var swept=false;
 function wSweep(){ /* once, when the footer first shows: a soft pass along the word, so touch visitors see it move too */
