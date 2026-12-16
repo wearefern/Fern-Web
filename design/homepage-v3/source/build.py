@@ -22,13 +22,11 @@ INS=[('Article','Keep product interfaces responsive as usage grows','/insights/o
 ('Talk','Frontend architecture choices that stay maintainable','/insights/rethinking-ui-building-strategies-sfi-2024')]
 ins=''.join(f'<a class="ins rv" style="--d:{i*90}" href="{h}"><i class="ins-bg" aria-hidden="true"></i><span class="ins-k">{k}</span><span class="ins-t">{t}</span><span class="ins-r" aria-hidden="true">Read</span></a>' for i,(k,t,h) in enumerate(INS))
 labels=''.join(f'<a class="lbl" href="#svc-{n.lower()}" tabindex="-1" aria-hidden="true"><b>{c}</b><span>{n}</span></a>' for c,n in zip('abcd',['Strategy','Design','Engineering','Operations']))
-words=''.join(f'<span class="iq-w">{w}</span>' for w in 'Clear software wins when strategy, engineering, and execution stay aligned from the first requirement to the final release.'.split())
 import random
 rnd=random.Random(7);bars=''.join(f'<i style="width:{rnd.choice([1,1,2,2,3,4])}px;--d:{i*18}"></i>' for i in range(34))
-minibars=''.join(f'<i style="width:{rnd.choice([1,1,2,2,3])}px;--d:{i*22}"></i>' for i in range(16))
-rep={'{{MINIBARS}}':minibars,'{{INTER}}':B(F+'InterVariable.woff2'),'{{INTER_ITALIC}}':B(F+'InterVariable-Italic.woff2'),'{{ALBERT}}':B(F+'AlbertSansVariable.woff2'),
+rep={'{{INTER}}':B(F+'InterVariable.woff2'),'{{INTER_ITALIC}}':B(F+'InterVariable-Italic.woff2'),'{{ALBERT}}':B(F+'AlbertSansVariable.woff2'),
 '{{SPRINGS}}':open(HERE/'springs.css').read(),'{{LOGO}}':logo,'{{VIDEOS}}':json.dumps(vids),'{{LENIS}}':open(HERE/'lenis.js').read().replace('</script','<\\/script'),
-'{{FERNJS}}':open(HERE/'fern.js').read(),'{{SERVICES}}':svc,'{{STEPS}}':steps,'{{INSIGHTS}}':ins,'{{LABELS}}':labels,'{{WORDS}}':words}
+'{{FERNJS}}':open(HERE/'fern.js').read(),'{{SERVICES}}':svc,'{{STEPS}}':steps,'{{INSIGHTS}}':ins,'{{LABELS}}':labels,'{{INTROJS}}':open(HERE/'intro.js',encoding='utf-8').read()}
 for k,v in rep.items():
     assert k in s,k; s=s.replace(k,v)
 assert '{{' not in s
