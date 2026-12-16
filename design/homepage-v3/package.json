@@ -1,0 +1,10 @@
+{
+  "name": "fern-homepage-v3",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Fern homepage v3: a single self-contained HTML page with editable source.",
+  "scripts": {
+    "dev": "npx --yes serve@14 -l 3000 .",
+    "build": "python3 source/build.py"
+  }
+}
