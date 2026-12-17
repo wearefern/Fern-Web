@@ -26,7 +26,7 @@ labels=''.join(f'<a class="lbl" href="#svc-{n.lower()}" tabindex="-1" aria-hidde
 import random
 rnd=random.Random(7);bars=''.join(f'<i style="width:{rnd.choice([1,1,2,2,3,4])}px;--d:{i*18}"></i>' for i in range(34))
 rep={'{{INTER}}':B(F+'InterVariable.woff2'),'{{INTER_ITALIC}}':B(F+'InterVariable-Italic.woff2'),'{{ALBERT}}':B(F+'AlbertSansVariable.woff2'),
-'{{SPRINGS}}':open(HERE/'springs.css').read(),'{{LOGO}}':logo,'{{FAV16}}':fav[16],'{{FAV32}}':fav[32],'{{FAV48}}':fav[48],'{{FAV180}}':fav[180],'{{VIDEOS}}':json.dumps(vids),'{{LENIS}}':open(HERE/'lenis.js').read().replace('</script','<\\/script'),
+'{{SPRINGS}}':open(HERE/'springs.css').read(),'{{LOGO}}':logo,'{{FAVSVG}}':'data:image/svg+xml;base64,'+B(M+'fern-favicon.svg'),'{{FAV16}}':fav[16],'{{FAV32}}':fav[32],'{{FAV48}}':fav[48],'{{FAV180}}':fav[180],'{{VIDEOS}}':json.dumps(vids),'{{LENIS}}':open(HERE/'lenis.js').read().replace('</script','<\\/script'),
 '{{FERNJS}}':open(HERE/'fern.js').read(),'{{SERVICES}}':svc,'{{STEPS}}':steps,'{{INSIGHTS}}':ins,'{{LABELS}}':labels,'{{INTROJS}}':open(HERE/'intro.js',encoding='utf-8').read()}
 for k,v in rep.items():
     assert k in s,k; s=s.replace(k,v)
