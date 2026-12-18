@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "echo \"Static site: nothing to install\"",
-  "buildCommand": "rm -rf .site && mkdir .site && cp -r design/homepage-v3/index.html design/homepage-v3/404.html design/homepage-v3/insights design/homepage-v3/contact design/homepage-v3/products design/homepage-v3/privacy design/homepage-v3/assets design/homepage-v3/content .site/",
+  "buildCommand": "rm -rf .site && mkdir .site && cd design/homepage-v3 && cp -r index.html 404.html insights contact products privacy assets content ../../.site/",
   "outputDirectory": ".site",
   "cleanUrls": true,
   "trailingSlash": false,
