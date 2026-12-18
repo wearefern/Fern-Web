@@ -6,7 +6,12 @@ s=open(HERE/'src.html').read()
 F=str(HERE/'assets/fonts')+'/'; M=str(HERE/'assets/media')+'/'
 logo='data:image/png;base64,'+B(M+'fern-logo.png')
 fav={n:'data:image/png;base64,'+B(M+f'fern-favicon-{n}.png') for n in (16,32,48,180)}
-vids={k:'data:video/webm;base64,'+B(M+f'nature-{k}.webm') for k in ['morning','afternoon','evening','night']}
+vids={k:f'/assets/media/nature-{k}.webm' for k in ['morning','afternoon','evening','night']}
+import shutil
+OUTD=HERE.parent/'assets'
+shutil.copytree(HERE/'assets'/'fonts',OUTD/'fonts',dirs_exist_ok=True)
+(OUTD/'media').mkdir(parents=True,exist_ok=True)
+for k in vids: shutil.copy(M+f'nature-{k}.webm',OUTD/'media'/f'nature-{k}.webm')
 NW=lambda t:re.sub(r'(\w+-\w+)',r'<span class="nw">\1</span>',t)
 SV=[('Strategy','Discovery, requirements shaping, delivery planning, and architecture direction that narrow the path from business need to buildable scope.',['Discovery workshops','Requirements shaping','Architecture direction','Roadmap definition','Delivery planning','Technical due diligence']),
 ('Design','Product UX, systems thinking, and interface refinement that remove ambiguity before implementation effort scales.',['Product UX','Design systems','Interface direction','User journeys','Interaction patterns','Experience audits']),
@@ -25,8 +30,7 @@ ins=''.join(f'<a class="ins rv" style="--d:{i*90}" href="{h}"><i class="ins-bg" 
 labels=''.join(f'<a class="lbl" href="#svc-{n.lower()}" tabindex="-1" aria-hidden="true"><b>{c}</b><span>{n}</span></a>' for c,n in zip('abcd',['Strategy','Design','Engineering','Operations']))
 import random
 rnd=random.Random(7);bars=''.join(f'<i style="width:{rnd.choice([1,1,2,2,3,4])}px;--d:{i*18}"></i>' for i in range(34))
-rep={'{{INTER}}':B(F+'InterVariable.woff2'),'{{INTER_ITALIC}}':B(F+'InterVariable-Italic.woff2'),'{{ALBERT}}':B(F+'AlbertSansVariable.woff2'),
-'{{SPRINGS}}':open(HERE/'springs.css').read(),'{{LOGO}}':logo,'{{FAVSVG}}':'data:image/svg+xml;base64,'+B(M+'fern-favicon.svg'),'{{FAV16}}':fav[16],'{{FAV32}}':fav[32],'{{FAV48}}':fav[48],'{{FAV180}}':fav[180],'{{VIDEOS}}':json.dumps(vids),'{{LENIS}}':open(HERE/'lenis.js').read().replace('</script','<\\/script'),
+rep={'{{SPRINGS}}':open(HERE/'springs.css').read(),'{{LOGO}}':logo,'{{FAVSVG}}':'data:image/svg+xml;base64,'+B(M+'fern-favicon.svg'),'{{FAV16}}':fav[16],'{{FAV32}}':fav[32],'{{FAV48}}':fav[48],'{{FAV180}}':fav[180],'{{VIDEOS}}':json.dumps(vids),'{{LENIS}}':open(HERE/'lenis.js').read().replace('</script','<\\/script'),
 '{{FERNJS}}':open(HERE/'fern.js').read(),'{{SERVICES}}':svc,'{{STEPS}}':steps,'{{INSIGHTS}}':ins,'{{LABELS}}':labels,'{{INTROJS}}':open(HERE/'intro.js',encoding='utf-8').read()}
 for k,v in rep.items():
     assert k in s,k; s=s.replace(k,v)

@@ -7,6 +7,8 @@
 <meta name="claude:search" content="The homepage of Fern, a product and engineering agency, set out like a botanical field guide: a hairline fern on the first screen uncoils from a fiddlehead into a full frond as the visitor scrolls, with its leaflets labelled Strategy, Design, Engineering and Operations. Below are four services in ruled entries, a four-stage process where small ferns sprout along a growing line, a list of insights, a closing card and a black footer with a dot-matrix wordmark that scatters under the pointer. Opens with a word-by-word blurred intro. Light and dark themes, one fern green.">
 <meta name="description" content="Fern designs and builds modern digital products, internal tools, and automation systems for teams that need clarity, speed, and durable execution.">
 <meta name="theme-color" content="#ffffff">
+<link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/AlbertSansVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" sizes="any" href="{{FAVSVG}}">
 <link rel="icon" type="image/png" sizes="16x16" href="{{FAV16}}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{FAV32}}">
@@ -25,9 +27,9 @@ if(q==='0'||(back&&q!=='1'))show=false;else if(ONCE&&q!=='1'&&location.hash!=='#
 if(show)R.classList.add('intro-on')})();
 </script>
 <style>
-@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,{{INTER}}) format("woff2")}
-@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,{{INTER_ITALIC}}) format("woff2")}
-@font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,{{ALBERT}}) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/InterVariable.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url(/assets/fonts/InterVariable-Italic.woff2) format("woff2")}
+@font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/AlbertSansVariable.woff2) format("woff2")}
 {{SPRINGS}}
 @supports not (transition-timing-function:linear(0,1)){:root{--sp380:cubic-bezier(.34,1.3,.64,1);--sp320:cubic-bezier(.3,1.2,.6,1);--sp280:cubic-bezier(.3,1.25,.6,1);--sp220:cubic-bezier(.25,1.1,.5,1);--sp500:cubic-bezier(.3,1.25,.6,1)}}
 
@@ -526,8 +528,8 @@ html.rm .rmq{display:block}
     <div class="ft-grid">
       <div class="ft-col"><h3>Get in touch</h3><ul><li><span class="ft-desc">Software systems businesses rely on.</span></li><li><a href="mailto:hello@wearefern.co">hello@wearefern.co</a></li></ul></div>
       <div class="ft-col" style="--d:80"><h3>Explore</h3><ul><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#insights">Insights</a></li><li><a href="/contact">Contact</a></li></ul></div>
-      <div class="ft-col" style="--d:160"><h3>Products</h3><ul><li><a href="/products">Products by Fern</a></li><li><a href="/marketplace">Marketplace</a></li></ul></div>
-      <div class="ft-col" style="--d:240"><h3>Information</h3><ul><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li><li><a href="/support">Support</a></li></ul></div>
+      <div class="ft-col" style="--d:160"><h3>Products</h3><ul><li><a href="/products">Products by Fern</a></li></ul></div>
+      <div class="ft-col" style="--d:240"><h3>Information</h3><ul><li><a href="/privacy">Privacy</a></li><li><a href="/contact">Support</a></li></ul></div>
     </div>
     <div class="ft-rule"></div>
     <div class="ft-bottom"><p>Made with <span class="heart" role="img" aria-label="love">❤️</span> and a lot of <span role="img" aria-label="coffee">☕</span></p><p>All rights reserved © Fern 2026</p></div>
@@ -849,8 +851,16 @@ wc.addEventListener('click',function(e){
   window.addEventListener('resize',function(){if(run)size()});
 })();
 /* contact: the message is planted */
-(function(){var f=$('.frm');if(!f)return;f.addEventListener('submit',function(){var b=$('.btn',f),n=$('.frm-note',f);
-  setTimeout(function(){b.classList.add('sent');if(n){n.textContent='We\u2019ll water it soon.';n.classList.add('on')}},120)})})();
+(function(){var f=$('.frm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
+  var b=$('.btn',f),n=$('.frm-note',f),v=function(k){return (f.elements[k].value||'').trim()},to='hello@wearefern.co';
+  var body='Name: '+v('name')+'\nEmail: '+v('email')+(v('mobile')?'\nMobile: '+v('mobile'):'')+'\n\n'+v('brief');
+  location.href='mailto:'+to+'?subject='+encodeURIComponent('Project enquiry from '+v('name'))+'&body='+encodeURIComponent(body);
+  var left=false,off=function(){left=true};window.addEventListener('blur',off,{once:true});
+  setTimeout(function(){b.classList.add('sent');if(!n)return;
+    if(left){n.textContent='Your email is ready \u2014 press send in your email app.'}
+    else{try{navigator.clipboard.writeText(to)}catch(_){}
+      n.innerHTML='No email app opened? Email us at <a href="mailto:'+to+'">'+to+'</a> (copied for you).'}
+    n.classList.add('on')},900)})})();
 /* 404: touch grass */
 (function(){
   var gb=$('#grassBtn');if(!gb)return;
