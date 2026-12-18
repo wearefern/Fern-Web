@@ -473,11 +473,35 @@ page('contact/index.html', 'Contact | Fern', 'Got an idea or just want to talk? 
       <label class="fld">Email<input name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
       <label class="fld fld--w">Mobile number<input name="mobile" type="tel" autocomplete="tel" placeholder="Optional"></label>
       <label class="fld fld--w">Message<textarea name="brief" placeholder="Tell us what you’re building" required></textarea></label>
-      <button class="btn btn--solid" data-video><span class="swap"><span class="sw-a">Send message</span><span class="sw-b" aria-hidden="true"><svg class="seed" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path class="seed-s" d="M8 14.5V7.5"/><path class="seed-l" d="M8 10C8 7 6 5.5 3 5.5 3 8.3 5.2 10 8 10Z"/><path class="seed-r" d="M8 8c0-3 2-4.5 5-4.5 0 3-2.2 4.5-5 4.5Z"/></svg>Message planted</span></span></button>
+      <button class="btn btn--solid" data-video><span class="swap"><span class="sw-a">Send message</span><span class="sw-b" aria-hidden="true"><svg class="seed" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path class="seed-s" d="M8 14.5V7.5"/><path class="seed-l" d="M8 10C8 7 6 5.5 3 5.5 3 8.3 5.2 10 8 10Z"/><path class="seed-r" d="M8 8c0-3 2-4.5 5-4.5 0 3-2.2 4.5-5 4.5Z"/></svg>Email ready</span></span></button>
       <p class="frm-note" aria-live="polite"></p>
     </form>
   </div></section>''', current='/contact')
 
+
+page('privacy/index.html', 'Privacy | Fern', 'How the Fern website handles your information.', '''
+  <div class="pg">
+    <article class="art">
+      <p class="art-k rv">Information</p>
+      <h1 class="art-t" data-split>Privacy</h1>
+      <p class="art-m rv" style="--d:240">Plain and short, like the site.</p>
+      <canvas class="rope ph-rope" data-seed="21" aria-hidden="true"></canvas>
+      <div class="prose">
+        <h2>What this website collects</h2>
+        <p>Nothing that identifies you. This site uses no cookies, no analytics and no advertising or tracking scripts.</p>
+        <h2>What stays in your browser</h2>
+        <p>Two small preferences are saved on your own device and never sent to us: whether you picked the light or dark theme, and whether you have already seen the opening animation. Clearing your browser data removes them.</p>
+        <h2>When you contact us</h2>
+        <p>The contact form does not send or store anything itself. It opens your own email app with your message ready, and nothing reaches us until you press send there. We use what you email us only to reply to you.</p>
+        <h2>Videos and slides</h2>
+        <p>Some talk pages include videos from YouTube and slides from Speaker Deck. Those players are run by their own companies and follow their own privacy policies.</p>
+        <h2>Hosting</h2>
+        <p>The site is hosted on Vercel, which keeps standard server logs to run and protect the service.</p>
+        <h2>Questions</h2>
+        <p>Email <a href="mailto:hello@wearefern.co">hello@wearefern.co</a> and we will get back to you.</p>
+      </div>
+    </article>
+  </div>''')
 
 def solo(path, title, desc, kicker, h1, text, b1, b2):
     page(path, title, desc, f'''
